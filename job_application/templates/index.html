@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Application Page{% endblock %}
+
+{% block content %}
+  <div class="container mt-3">
+    <h3 class="mb-3">Job Application Form</h3>
+
+    <div>
+      {% for message in messages %}
+        <div class="alert alert-success auto-dismiss">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+
+    <form method="POST" action="/index">
+      {% csrf_token %}
+      <div class="form-group mb-3">
+        <label for="first_name" class="form-label">First Name</label>
+        <input type="text" class="form-control" id="first_name" name="first_name">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="last_name" class="form-label">Last Name</label>
+        <input type="text" class="form-control" id="last_name" name="last_name">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email">
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="date" class="form-label">Date</label>
+        <input type="date" class="form-control" id="date" name="date">
+      </div>
+
+      <div class="form-group mb-3">
+        <div class="mb-1">Current Occupation</div>
+        <div class="btn-group-vertical" id="occupation">
+          <input class="btn-check form-control" type="radio" name="occupation" id="employed" value="employed">
+          <label class="btn btn-outline-secondary" for="employed">Employed</label>
+
+          <input class="btn-check form-control" type="radio" name="occupation" id="unemployed" value="unemployed">
+          <label class="btn btn-outline-secondary" for="unemployed">Unemployed</label>
+
+          <input class="btn-check form-control" type="radio" name="occupation" id="self-employed" value="self employed">
+          <label class="btn btn-outline-secondary" for="self-employed">Self Employed</label>
+
+          <input class="btn-check form-control" type="radio" name="occupation" id="student" value="student">
+          <label class="btn btn-outline-secondary" for="student">Student</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-secondary mb-3">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    if (document.querySelector('.auto-dismiss')) {
+      setTimeout(function () {
+        window.location.href = "{% url 'home' %}";
+      }, 500);
+    }
+  </script>
+{% endblock%}
